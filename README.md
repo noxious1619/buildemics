@@ -1,5 +1,13 @@
 # Buildemics Student Public Directory
 
+**Live Production Deployment:** [https://buildemics-x4tm.vercel.app](https://buildemics-x4tm.vercel.app)
+
+- Public Directory: https://buildemics-x4tm.vercel.app/
+- Student & Admin Login: https://buildemics-x4tm.vercel.app/login
+- Sitemap: https://buildemics-x4tm.vercel.app/sitemap.xml
+- LLM Discovery Index: https://buildemics-x4tm.vercel.app/llms.txt
+- LLM Full Export: https://buildemics-x4tm.vercel.app/llms-full.txt
+
 A public, LLM-indexable research directory for Grades 6–12 students built with **Next.js 15 App Router (TypeScript)**, **Tailwind CSS v4**, **Prisma ORM**, and **PostgreSQL**.
 
 Students can sign in, manage revocable public directory consent and per-field privacy (`showSchool`, `showEmail`), upload PDF resumes or project links, and build an editable profile card using a grounded anti-hallucination AI extraction pipeline. Verified Buildemics programme alumni receive the **Buildemics Researcher** badge and always pin first across directory browsing and search.
@@ -54,7 +62,7 @@ Students can sign in, manage revocable public directory consent and per-field pr
    - `DATABASE_URL` (pooled PostgreSQL connection string)
    - `DIRECT_URL` (direct/session PostgreSQL connection string for Prisma migrations & seed)
    - `AUTH_SECRET` (random secret, 32+ chars recommended)
-   - `NEXT_PUBLIC_SITE_URL` (`http://localhost:3000` locally, your production `https://...` URL on Vercel)
+   - `NEXT_PUBLIC_SITE_URL` (`http://localhost:3000` locally, `https://buildemics-x4tm.vercel.app` on Vercel)
    - `GEMINI_API_KEY` (or `OPENAI_API_KEY` / `GROQ_API_KEY` with `AI_PROVIDER`)
 3. Run migrations and seed the 10 sample student profiles + demo accounts:
    ```bash
@@ -92,6 +100,6 @@ npx prisma db seed
 
 ## Vercel Deployment Notes
 
-- Configure all variables from `.env.example` in Vercel Project Environment Variables (`NEXT_PUBLIC_SITE_URL` set to your production `https://...` origin).
+- Configure all variables from `.env.example` in Vercel Project Environment Variables (`NEXT_PUBLIC_SITE_URL=https://buildemics-x4tm.vercel.app`).
 - `package.json` runs `prisma generate` on both `postinstall` and `build`.
 - After deploying, run `npx prisma migrate deploy && npx prisma db seed` against the production database once.
