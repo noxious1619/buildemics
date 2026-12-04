@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  --color-spark: #5C1FD0;
+  --color-deep: #2F1AA3;
+  --color-lilac: #BA8CEE;
+  --color-ink: #252829;
+  --color-muted: #5B6166;
+  --color-chalk: #F1F5F6;
+  --color-surface: #FFFFFF;
+  --color-lavender: #F4F2FF;
+  --color-border: rgba(37, 40, 41, 0.08);
+  --color-success: #0F766E;
+  --color-success-bg: #ECFDF5;
+  --color-warning: #B45309;
+  --color-warning-bg: #FFFBEB;
+  --color-destructive: #DC2626;
+  --color-destructive-bg: #FEF2F2;
+
+  --gradient-buildemics: linear-gradient(128deg, #BA8CEE 0%, #7B42DF 34%, #5C1FD0 68%, #2F1AA3 100%);
+  --gradient-pill-cta: linear-gradient(90deg, #BA8CEE 0%, #5C1FD0 52%, #2F1AA3 100%);
+  --glass-violet-card: rgba(47, 26, 163, 0.28);
+  --glass-violet-inset: rgba(47, 26, 163, 0.36);
+  --glass-border: rgba(255, 255, 255, 0.20);
+
+  --shadow-card: 0 1px 2px rgba(37, 40, 41, 0.04), 0 4px 16px rgba(37, 40, 41, 0.03);
+  --shadow-card-hover: 0 8px 24px rgba(92, 31, 208, 0.08);
+}
+
+@theme inline {
+  --color-spark: var(--color-spark);
+  --color-deep: var(--color-deep);
+  --color-lilac: var(--color-lilac);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-chalk: var(--color-chalk);
+  --color-surface: var(--color-surface);
+  --color-lavender: var(--color-lavender);
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-destructive: var(--color-destructive);
+  --color-destructive-bg: var(--color-destructive-bg);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-chalk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Buildemics Native Utility Classes */
+.bg-buildemics-gradient {
+  background: var(--gradient-buildemics);
+}
+
+.bg-pill-cta {
+  background: var(--gradient-pill-cta);
+}
+
+.glass-violet-card {
+  background: var(--glass-violet-card);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+}
+
+.glass-violet-inset {
+  background: var(--glass-violet-inset);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hairline-border {
+  border: 1px solid var(--color-border);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-card-hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Typography Utilities matching 04-ui-ux-design.md */
+.text-hero-h1 {
+  font-size: 1.75rem;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .text-hero-h1 {
+    font-size: 2.75rem;
+  }
+}
+
+.text-page-h1 {
+  font-size: 1.375rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .text-page-h1 {
+    font-size: 1.875rem;
+  }
+}
+
+.text-section-h2 {
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .text-section-h2 {
+    font-size: 1.25rem;
+  }
+}
+
+.text-eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Accessible focus-visible outline */
+:focus-visible {
+  outline: 2px solid var(--color-spark);
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
